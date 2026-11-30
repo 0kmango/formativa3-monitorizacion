@@ -17,7 +17,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo '=== ETAPA TEST: pruebas unitarias ==='
-                sh 'python3 -m pip install -q --break-system-packages -r requirements.txt || true'
+                sh 'python3 -m pip install -q --user --break-system-packages -r requirements.txt || true'
                 sh 'python3 -m pytest -q test_main.py'
             }
         }
