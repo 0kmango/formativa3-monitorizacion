@@ -1,0 +1,91 @@
+\doxysection{test\+\_\+main Namespace Reference}
+\hypertarget{namespacetest__main}{}\label{namespacetest__main}\index{test\_main@{test\_main}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetest__main_a8fcd88228c48c1d999a88c9bb3b74632}{test\+\_\+index}} ()
+\item 
+\mbox{\hyperlink{namespacetest__main_aad49069f6a28ae1b43f3c697479b14fe}{test\+\_\+health}} ()
+\item 
+\mbox{\hyperlink{namespacetest__main_a78355f0a489c0f87b2612ac61b87edb9}{test\+\_\+metrics}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Pruebas unitarias de la aplicación AppSegura.
+
+@file test_main.py
+@brief Pruebas ejecutadas por la etapa Test del pipeline de Jenkins.
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacetest__main_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacetest__main_aad49069f6a28ae1b43f3c697479b14fe}\index{test\_main@{test\_main}!test\_health@{test\_health}}
+\index{test\_health@{test\_health}!test\_main@{test\_main}}
+\doxysubsubsection{\texorpdfstring{test\_health()}{test\_health()}}
+{\footnotesize\ttfamily \label{namespacetest__main_aad49069f6a28ae1b43f3c697479b14fe} 
+test\+\_\+main.\+test\+\_\+health (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}El health check indica que el servicio está arriba.\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{test__main_8py_source_l00017}{17}} of file \mbox{\hyperlink{test__main_8py_source}{test\+\_\+main.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00017\ \textcolor{keyword}{def\ }test\_health():}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}El\ health\ check\ indica\ que\ el\ servicio\ está\ arriba."{}"{}"{}}}
+\DoxyCodeLine{00019\ \ \ \ \ client\ =\ main.app.test\_client()}
+\DoxyCodeLine{00020\ \ \ \ \ response\ =\ client.get(\textcolor{stringliteral}{"{}/health"{}})}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{assert}\ response.status\_code\ ==\ 200}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{assert}\ response.get\_json()[\textcolor{stringliteral}{"{}status"{}}]\ ==\ \textcolor{stringliteral}{"{}UP"{}}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main_a8fcd88228c48c1d999a88c9bb3b74632}\index{test\_main@{test\_main}!test\_index@{test\_index}}
+\index{test\_index@{test\_index}!test\_main@{test\_main}}
+\doxysubsubsection{\texorpdfstring{test\_index()}{test\_index()}}
+{\footnotesize\ttfamily \label{namespacetest__main_a8fcd88228c48c1d999a88c9bb3b74632} 
+test\+\_\+main.\+test\+\_\+index (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}La ruta raíz responde 200 y contiene el mensaje esperado.\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{test__main_8py_source_l00009}{9}} of file \mbox{\hyperlink{test__main_8py_source}{test\+\_\+main.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00009\ \textcolor{keyword}{def\ }test\_index():}
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}La\ ruta\ raíz\ responde\ 200\ y\ contiene\ el\ mensaje\ esperado."{}"{}"{}}}
+\DoxyCodeLine{00011\ \ \ \ \ client\ =\ main.app.test\_client()}
+\DoxyCodeLine{00012\ \ \ \ \ response\ =\ client.get(\textcolor{stringliteral}{"{}/"{}})}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keyword}{assert}\ response.status\_code\ ==\ 200}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{assert}\ response.get\_json()[\textcolor{stringliteral}{"{}estado"{}}]\ ==\ \textcolor{stringliteral}{"{}ok"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacetest__main_a78355f0a489c0f87b2612ac61b87edb9}\index{test\_main@{test\_main}!test\_metrics@{test\_metrics}}
+\index{test\_metrics@{test\_metrics}!test\_main@{test\_main}}
+\doxysubsubsection{\texorpdfstring{test\_metrics()}{test\_metrics()}}
+{\footnotesize\ttfamily \label{namespacetest__main_a78355f0a489c0f87b2612ac61b87edb9} 
+test\+\_\+main.\+test\+\_\+metrics (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}El endpoint /metrics expone el contador http_requests_total.\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{test__main_8py_source_l00025}{25}} of file \mbox{\hyperlink{test__main_8py_source}{test\+\_\+main.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00025\ \textcolor{keyword}{def\ }test\_metrics():}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}El\ endpoint\ /metrics\ expone\ el\ contador\ http\_requests\_total."{}"{}"{}}}
+\DoxyCodeLine{00027\ \ \ \ \ client\ =\ main.app.test\_client()}
+\DoxyCodeLine{00028\ \ \ \ \ response\ =\ client.get(\textcolor{stringliteral}{"{}/metrics"{}})}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{assert}\ response.status\_code\ ==\ 200}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{assert}\ \textcolor{stringliteral}{"{}http\_requests\_total"{}}\ \textcolor{keywordflow}{in}\ response.get\_data(as\_text=\textcolor{keyword}{True})}
+
+\end{DoxyCode}

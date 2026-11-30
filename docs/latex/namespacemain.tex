@@ -1,0 +1,270 @@
+\doxysection{main Namespace Reference}
+\hypertarget{namespacemain}{}\label{namespacemain}\index{main@{main}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacemain_a66214b760078a6baace234349bf4be05}{index}} ()
+\item 
+\mbox{\hyperlink{namespacemain_a274b315b042c05f3ec4082adedcb3dbe}{health}} ()
+\item 
+\mbox{\hyperlink{namespacemain_abbfce42714a003eb013c9ae08548863a}{work}} ()
+\item 
+\mbox{\hyperlink{namespacemain_ae281ae65d0d66161e4234ce6c5e7df09}{metrics}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacemain_a5fa94f0581009434c7a63791944d6ff4}{app}} = Flask(\+\_\+\+\_\+name\+\_\+\+\_\+)
+\item 
+\mbox{\hyperlink{namespacemain_ad39dcd94f0ffc845ab416c0783c20d25}{level}}
+\item 
+\mbox{\hyperlink{namespacemain_a8801dd46d5b0f2e5d38c5777243402db}{INFO}}
+\item 
+\mbox{\hyperlink{namespacemain_a758a4b3c52742d78aa30e49d058acea4}{format}}
+\item 
+\mbox{\hyperlink{namespacemain_ae1d4a0295c904f672a1f044188274bf1}{logger}} = logging.\+get\+Logger("{}appsegura"{})
+\item 
+\mbox{\hyperlink{namespacemain_acb25a2e7b60f69f5582caac63a3bd333}{REQUESTS}}
+\item 
+\mbox{\hyperlink{namespacemain_a955cf0dead88193fb6b4fa22a385d847}{ERRORS}} = Counter("{}http\+\_\+errors\+\_\+total"{}, "{}Total de errores simulados"{}, \mbox{[}"{}endpoint"{}\mbox{]})
+\item 
+\mbox{\hyperlink{namespacemain_a0cf58d9b4a444874a8cf80fdf162b0fb}{host}}
+\item 
+\mbox{\hyperlink{namespacemain_a12fac67ac230690557ab76d3faa71d8c}{port}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Aplicación Flask de ejemplo para la Formativa N3 de OCY1102.
+
+@file main.py
+@brief Servicio web con métricas Prometheus, logging y documentación Doxygen.
+@author Martina Norambuena
+@date 30 de noviembre de 2026
+\end{DoxyVerb}
+ 
+
+\label{doc-func-members}
+\Hypertarget{namespacemain_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacemain_a274b315b042c05f3ec4082adedcb3dbe}\index{main@{main}!health@{health}}
+\index{health@{health}!main@{main}}
+\doxysubsubsection{\texorpdfstring{health()}{health()}}
+{\footnotesize\ttfamily \label{namespacemain_a274b315b042c05f3ec4082adedcb3dbe} 
+main.\+health (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Comprueba el estado del servicio.
+
+@return JSON con el campo status en UP.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00042}{42}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00042\ \textcolor{keyword}{def\ }health():}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Comprueba\ el\ estado\ del\ servicio.}}
+\DoxyCodeLine{00044\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00045\ \textcolor{stringliteral}{\ \ \ \ @return\ JSON\ con\ el\ campo\ status\ en\ UP.}}
+\DoxyCodeLine{00046\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00047\ \ \ \ \ REQUESTS.labels(request.method,\ \textcolor{stringliteral}{"{}/health"{}},\ \textcolor{stringliteral}{"{}200"{}}).inc()}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordflow}{return}\ jsonify(\{\textcolor{stringliteral}{"{}status"{}}:\ \textcolor{stringliteral}{"{}UP"{}},\ \textcolor{stringliteral}{"{}service"{}}:\ \textcolor{stringliteral}{"{}appsegura"{}}\})}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{@app.route("{}/work"{})}}
+
+\end{DoxyCode}
+\Hypertarget{namespacemain_a66214b760078a6baace234349bf4be05}\index{main@{main}!index@{index}}
+\index{index@{index}!main@{main}}
+\doxysubsubsection{\texorpdfstring{index()}{index()}}
+{\footnotesize\ttfamily \label{namespacemain_a66214b760078a6baace234349bf4be05} 
+main.\+index (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Devuelve información básica del servicio.
+
+@return Respuesta JSON con el mensaje de bienvenida.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00031}{31}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00031\ \textcolor{keyword}{def\ }index():}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Devuelve\ información\ básica\ del\ servicio.}}
+\DoxyCodeLine{00033\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00034\ \textcolor{stringliteral}{\ \ \ \ @return\ Respuesta\ JSON\ con\ el\ mensaje\ de\ bienvenida.}}
+\DoxyCodeLine{00035\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00036\ \ \ \ \ REQUESTS.labels(request.method,\ \textcolor{stringliteral}{"{}/"{}},\ \textcolor{stringliteral}{"{}200"{}}).inc()}
+\DoxyCodeLine{00037\ \ \ \ \ logger.info(\textcolor{stringliteral}{"{}Peticion\ a\ la\ ruta\ raiz"{}})}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordflow}{return}\ jsonify(\{\textcolor{stringliteral}{"{}mensaje"{}}:\ \textcolor{stringliteral}{"{}AppSegura\ -\/\ Formativa\ N3"{}},\ \textcolor{stringliteral}{"{}estado"{}}:\ \textcolor{stringliteral}{"{}ok"{}}\})}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{@app.route("{}/health"{})}}
+
+\end{DoxyCode}
+\Hypertarget{namespacemain_ae281ae65d0d66161e4234ce6c5e7df09}\index{main@{main}!metrics@{metrics}}
+\index{metrics@{metrics}!main@{main}}
+\doxysubsubsection{\texorpdfstring{metrics()}{metrics()}}
+{\footnotesize\ttfamily \label{namespacemain_ae281ae65d0d66161e4234ce6c5e7df09} 
+main.\+metrics (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Expone las métricas en formato Prometheus.
+
+@return Cuerpo de métricas y Content-Type de Prometheus.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00068}{68}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00068\ \textcolor{keyword}{def\ }metrics():}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Expone\ las\ métricas\ en\ formato\ Prometheus.}}
+\DoxyCodeLine{00070\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00071\ \textcolor{stringliteral}{\ \ \ \ @return\ Cuerpo\ de\ métricas\ y\ Content-\/Type\ de\ Prometheus.}}
+\DoxyCodeLine{00072\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordflow}{return}\ generate\_latest(),\ 200,\ \{\textcolor{stringliteral}{"{}Content-\/Type"{}}:\ CONTENT\_TYPE\_LATEST\}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ }
+
+\end{DoxyCode}
+\Hypertarget{namespacemain_abbfce42714a003eb013c9ae08548863a}\index{main@{main}!work@{work}}
+\index{work@{work}!main@{main}}
+\doxysubsubsection{\texorpdfstring{work()}{work()}}
+{\footnotesize\ttfamily \label{namespacemain_abbfce42714a003eb013c9ae08548863a} 
+main.\+work (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Simula trabajo y errores ocasionales para generar logs y métricas.
+
+@return JSON con un valor aleatorio o un error 500 simulado.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00052}{52}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00052\ \textcolor{keyword}{def\ }work():}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Simula\ trabajo\ y\ errores\ ocasionales\ para\ generar\ logs\ y\ métricas.}}
+\DoxyCodeLine{00054\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{00055\ \textcolor{stringliteral}{\ \ \ \ @return\ JSON\ con\ un\ valor\ aleatorio\ o\ un\ error\ 500\ simulado.}}
+\DoxyCodeLine{00056\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordflow}{if}\ random.random()\ <\ 0.25:}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ REQUESTS.labels(request.method,\ \textcolor{stringliteral}{"{}/work"{}},\ \textcolor{stringliteral}{"{}500"{}}).inc()}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ ERRORS.labels(\textcolor{stringliteral}{"{}/work"{}}).inc()}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ logger.error(\textcolor{stringliteral}{"{}Error\ simulado\ al\ procesar\ /work"{}})}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ jsonify(\{\textcolor{stringliteral}{"{}error"{}}:\ \textcolor{stringliteral}{"{}Error\ simulado"{}}\}),\ 500}
+\DoxyCodeLine{00062\ \ \ \ \ REQUESTS.labels(request.method,\ \textcolor{stringliteral}{"{}/work"{}},\ \textcolor{stringliteral}{"{}200"{}}).inc()}
+\DoxyCodeLine{00063\ \ \ \ \ logger.info(\textcolor{stringliteral}{"{}Peticion\ /work\ procesada\ correctamente"{}})}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordflow}{return}\ jsonify(\{\textcolor{stringliteral}{"{}ok"{}}:\ \textcolor{keyword}{True},\ \textcolor{stringliteral}{"{}valor"{}}:\ random.randint(1,\ 100)\})}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{@app.route("{}/metrics"{})}}
+
+\end{DoxyCode}
+
+
+\label{doc-var-members}
+\Hypertarget{namespacemain_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacemain_a5fa94f0581009434c7a63791944d6ff4}\index{main@{main}!app@{app}}
+\index{app@{app}!main@{main}}
+\doxysubsubsection{\texorpdfstring{app}{app}}
+{\footnotesize\ttfamily \label{namespacemain_a5fa94f0581009434c7a63791944d6ff4} 
+main.\+app = Flask(\+\_\+\+\_\+name\+\_\+\+\_\+)}
+
+
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00015}{15}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+\Hypertarget{namespacemain_a955cf0dead88193fb6b4fa22a385d847}\index{main@{main}!ERRORS@{ERRORS}}
+\index{ERRORS@{ERRORS}!main@{main}}
+\doxysubsubsection{\texorpdfstring{ERRORS}{ERRORS}}
+{\footnotesize\ttfamily \label{namespacemain_a955cf0dead88193fb6b4fa22a385d847} 
+main.\+ERRORS = Counter("{}http\+\_\+errors\+\_\+total"{}, "{}Total de errores simulados"{}, \mbox{[}"{}endpoint"{}\mbox{]})}
+
+
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00027}{27}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+\Hypertarget{namespacemain_a758a4b3c52742d78aa30e49d058acea4}\index{main@{main}!format@{format}}
+\index{format@{format}!main@{main}}
+\doxysubsubsection{\texorpdfstring{format}{format}}
+{\footnotesize\ttfamily \label{namespacemain_a758a4b3c52742d78aa30e49d058acea4} 
+main.\+format}
+
+
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00016}{16}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+\Hypertarget{namespacemain_a0cf58d9b4a444874a8cf80fdf162b0fb}\index{main@{main}!host@{host}}
+\index{host@{host}!main@{main}}
+\doxysubsubsection{\texorpdfstring{host}{host}}
+{\footnotesize\ttfamily \label{namespacemain_a0cf58d9b4a444874a8cf80fdf162b0fb} 
+main.\+host}
+
+
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00077}{77}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+\Hypertarget{namespacemain_a8801dd46d5b0f2e5d38c5777243402db}\index{main@{main}!INFO@{INFO}}
+\index{INFO@{INFO}!main@{main}}
+\doxysubsubsection{\texorpdfstring{INFO}{INFO}}
+{\footnotesize\ttfamily \label{namespacemain_a8801dd46d5b0f2e5d38c5777243402db} 
+main.\+INFO}
+
+
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00016}{16}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+\Hypertarget{namespacemain_ad39dcd94f0ffc845ab416c0783c20d25}\index{main@{main}!level@{level}}
+\index{level@{level}!main@{main}}
+\doxysubsubsection{\texorpdfstring{level}{level}}
+{\footnotesize\ttfamily \label{namespacemain_ad39dcd94f0ffc845ab416c0783c20d25} 
+main.\+level}
+
+
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00016}{16}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+\Hypertarget{namespacemain_ae1d4a0295c904f672a1f044188274bf1}\index{main@{main}!logger@{logger}}
+\index{logger@{logger}!main@{main}}
+\doxysubsubsection{\texorpdfstring{logger}{logger}}
+{\footnotesize\ttfamily \label{namespacemain_ae1d4a0295c904f672a1f044188274bf1} 
+main.\+logger = logging.\+get\+Logger("{}appsegura"{})}
+
+
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00017}{17}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+\Hypertarget{namespacemain_a12fac67ac230690557ab76d3faa71d8c}\index{main@{main}!port@{port}}
+\index{port@{port}!main@{main}}
+\doxysubsubsection{\texorpdfstring{port}{port}}
+{\footnotesize\ttfamily \label{namespacemain_a12fac67ac230690557ab76d3faa71d8c} 
+main.\+port}
+
+
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00077}{77}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+
+\Hypertarget{namespacemain_acb25a2e7b60f69f5582caac63a3bd333}\index{main@{main}!REQUESTS@{REQUESTS}}
+\index{REQUESTS@{REQUESTS}!main@{main}}
+\doxysubsubsection{\texorpdfstring{REQUESTS}{REQUESTS}}
+{\footnotesize\ttfamily \label{namespacemain_acb25a2e7b60f69f5582caac63a3bd333} 
+main.\+REQUESTS}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ =\ \ Counter(}
+\DoxyCodeLine{00002\ \ \ \ \ \textcolor{stringliteral}{"{}http\_requests\_total"{}},}
+\DoxyCodeLine{00003\ \ \ \ \ ,}
+\DoxyCodeLine{00004\ \ \ \ \ [\textcolor{stringliteral}{"{}method"{}},\ \textcolor{stringliteral}{"{}endpoint"{}},\ \textcolor{stringliteral}{"{}code"{}}],}
+\DoxyCodeLine{00005\ )}
+
+\end{DoxyCode}
+
+
+Definition at line \mbox{\hyperlink{main_8py_source_l00019}{19}} of file \mbox{\hyperlink{main_8py_source}{main.\+py}}.
+

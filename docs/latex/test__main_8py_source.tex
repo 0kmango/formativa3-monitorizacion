@@ -1,0 +1,35 @@
+\doxysection{test\+\_\+main.\+py}
+\hypertarget{test__main_8py_source}{}\label{test__main_8py_source}\mbox{\hyperlink{test__main_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00001}\mbox{\hyperlink{namespacetest__main}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}Pruebas\ unitarias\ de\ la\ aplicación\ AppSegura.}}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00002}00002\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00003}00003\ \textcolor{stringliteral}{@file\ test\_main.py}}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00004}00004\ \textcolor{stringliteral}{@brief\ Pruebas\ ejecutadas\ por\ la\ etapa\ Test\ del\ pipeline\ de\ Jenkins.}}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00005}00005\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00006}00006\ \textcolor{keyword}{import}\ main}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00009}\mbox{\hyperlink{namespacetest__main_a8fcd88228c48c1d999a88c9bb3b74632}{00009}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacetest__main_a8fcd88228c48c1d999a88c9bb3b74632}{test\_index}}():}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00010}00010\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}La\ ruta\ raíz\ responde\ 200\ y\ contiene\ el\ mensaje\ esperado."{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00011}00011\ \ \ \ \ client\ =\ main.app.test\_client()}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00012}00012\ \ \ \ \ response\ =\ client.get(\textcolor{stringliteral}{"{}/"{}})}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00013}00013\ \ \ \ \ \textcolor{keyword}{assert}\ response.status\_code\ ==\ 200}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00014}00014\ \ \ \ \ \textcolor{keyword}{assert}\ response.get\_json()[\textcolor{stringliteral}{"{}estado"{}}]\ ==\ \textcolor{stringliteral}{"{}ok"{}}}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00017}\mbox{\hyperlink{namespacetest__main_aad49069f6a28ae1b43f3c697479b14fe}{00017}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacetest__main_aad49069f6a28ae1b43f3c697479b14fe}{test\_health}}():}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00018}00018\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}El\ health\ check\ indica\ que\ el\ servicio\ está\ arriba."{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00019}00019\ \ \ \ \ client\ =\ main.app.test\_client()}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00020}00020\ \ \ \ \ response\ =\ client.get(\textcolor{stringliteral}{"{}/health"{}})}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00021}00021\ \ \ \ \ \textcolor{keyword}{assert}\ response.status\_code\ ==\ 200}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00022}00022\ \ \ \ \ \textcolor{keyword}{assert}\ response.get\_json()[\textcolor{stringliteral}{"{}status"{}}]\ ==\ \textcolor{stringliteral}{"{}UP"{}}}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00025}\mbox{\hyperlink{namespacetest__main_a78355f0a489c0f87b2612ac61b87edb9}{00025}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacetest__main_a78355f0a489c0f87b2612ac61b87edb9}{test\_metrics}}():}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00026}00026\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}El\ endpoint\ /metrics\ expone\ el\ contador\ http\_requests\_total."{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00027}00027\ \ \ \ \ client\ =\ main.app.test\_client()}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00028}00028\ \ \ \ \ response\ =\ client.get(\textcolor{stringliteral}{"{}/metrics"{}})}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00029}00029\ \ \ \ \ \textcolor{keyword}{assert}\ response.status\_code\ ==\ 200}
+\DoxyCodeLine{\Hypertarget{test__main_8py_source_l00030}00030\ \ \ \ \ \textcolor{keyword}{assert}\ \textcolor{stringliteral}{"{}http\_requests\_total"{}}\ \textcolor{keywordflow}{in}\ response.get\_data(as\_text=\textcolor{keyword}{True})}
+
+\end{DoxyCode}

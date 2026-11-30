@@ -1,0 +1,82 @@
+\doxysection{main.\+py}
+\hypertarget{main_8py_source}{}\label{main_8py_source}\mbox{\hyperlink{main_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00001}\mbox{\hyperlink{namespacemain}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00002}00002\ \textcolor{stringliteral}{"{}"{}"{}Aplicación\ Flask\ de\ ejemplo\ para\ la\ Formativa\ N3\ de\ OCY1102.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00003}00003\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00004}00004\ \textcolor{stringliteral}{@file\ main.py}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00005}00005\ \textcolor{stringliteral}{@brief\ Servicio\ web\ con\ métricas\ Prometheus,\ logging\ y\ documentación\ Doxygen.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00006}00006\ \textcolor{stringliteral}{@author\ Martina\ Norambuena}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00007}00007\ \textcolor{stringliteral}{@date\ 30\ de\ noviembre\ de\ 2026}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00008}00008\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00009}00009\ \textcolor{keyword}{import}\ logging}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00010}00010\ \textcolor{keyword}{import}\ random}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00012}00012\ \textcolor{keyword}{from}\ flask\ \textcolor{keyword}{import}\ Flask,\ jsonify,\ request}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00013}00013\ \textcolor{keyword}{from}\ prometheus\_client\ \textcolor{keyword}{import}\ Counter,\ generate\_latest,\ CONTENT\_TYPE\_LATEST}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00015}\mbox{\hyperlink{namespacemain_a5fa94f0581009434c7a63791944d6ff4}{00015}}\ app\ =\ Flask(\_\_name\_\_)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00016}\mbox{\hyperlink{namespacemain_a758a4b3c52742d78aa30e49d058acea4}{00016}}\ logging.basicConfig(level=logging.INFO,\ format=\textcolor{stringliteral}{"{}\%(asctime)s\ \%(levelname)s\ \%(message)s"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00017}\mbox{\hyperlink{namespacemain_ae1d4a0295c904f672a1f044188274bf1}{00017}}\ logger\ =\ logging.getLogger(\textcolor{stringliteral}{"{}appsegura"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00019}\mbox{\hyperlink{namespacemain_acb25a2e7b60f69f5582caac63a3bd333}{00019}}\ REQUESTS\ =\ Counter(}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00020}00020\ \ \ \ \ \textcolor{stringliteral}{"{}http\_requests\_total"{}},}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00021}00021\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Total\ de\ peticiones\ HTTP\ atendidas.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00022}00022\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00023}00023\ \textcolor{stringliteral}{\ \ \ \ @brief\ Contador\ PromQL\ usado\ en\ los\ dashboards\ de\ Grafana.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00024}00024\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}},}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00025}00025\ \ \ \ \ [\textcolor{stringliteral}{"{}method"{}},\ \textcolor{stringliteral}{"{}endpoint"{}},\ \textcolor{stringliteral}{"{}code"{}}],}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00026}00026\ )}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00027}\mbox{\hyperlink{namespacemain_a955cf0dead88193fb6b4fa22a385d847}{00027}}\ ERRORS\ =\ Counter(\textcolor{stringliteral}{"{}http\_errors\_total"{}},\ \textcolor{stringliteral}{"{}Total\ de\ errores\ simulados"{}},\ [\textcolor{stringliteral}{"{}endpoint"{}}])}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00030}00030\ \textcolor{preprocessor}{@app.route("{}/"{})}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00031}\mbox{\hyperlink{namespacemain_a66214b760078a6baace234349bf4be05}{00031}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacemain_a66214b760078a6baace234349bf4be05}{index}}():}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00032}00032\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Devuelve\ información\ básica\ del\ servicio.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00033}00033\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00034}00034\ \textcolor{stringliteral}{\ \ \ \ @return\ Respuesta\ JSON\ con\ el\ mensaje\ de\ bienvenida.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00035}00035\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00036}00036\ \ \ \ \ REQUESTS.labels(request.method,\ \textcolor{stringliteral}{"{}/"{}},\ \textcolor{stringliteral}{"{}200"{}}).inc()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00037}00037\ \ \ \ \ logger.info(\textcolor{stringliteral}{"{}Peticion\ a\ la\ ruta\ raiz"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00038}00038\ \ \ \ \ \textcolor{keywordflow}{return}\ jsonify(\{\textcolor{stringliteral}{"{}mensaje"{}}:\ \textcolor{stringliteral}{"{}AppSegura\ -\/\ Formativa\ N3"{}},\ \textcolor{stringliteral}{"{}estado"{}}:\ \textcolor{stringliteral}{"{}ok"{}}\})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00041}00041\ \textcolor{preprocessor}{@app.route("{}/health"{})}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00042}\mbox{\hyperlink{namespacemain_a274b315b042c05f3ec4082adedcb3dbe}{00042}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacemain_a274b315b042c05f3ec4082adedcb3dbe}{health}}():}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00043}00043\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Comprueba\ el\ estado\ del\ servicio.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00044}00044\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00045}00045\ \textcolor{stringliteral}{\ \ \ \ @return\ JSON\ con\ el\ campo\ status\ en\ UP.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00046}00046\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00047}00047\ \ \ \ \ REQUESTS.labels(request.method,\ \textcolor{stringliteral}{"{}/health"{}},\ \textcolor{stringliteral}{"{}200"{}}).inc()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00048}00048\ \ \ \ \ \textcolor{keywordflow}{return}\ jsonify(\{\textcolor{stringliteral}{"{}status"{}}:\ \textcolor{stringliteral}{"{}UP"{}},\ \textcolor{stringliteral}{"{}service"{}}:\ \textcolor{stringliteral}{"{}appsegura"{}}\})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00051}00051\ \textcolor{preprocessor}{@app.route("{}/work"{})}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00052}\mbox{\hyperlink{namespacemain_abbfce42714a003eb013c9ae08548863a}{00052}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacemain_abbfce42714a003eb013c9ae08548863a}{work}}():}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00053}00053\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Simula\ trabajo\ y\ errores\ ocasionales\ para\ generar\ logs\ y\ métricas.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00054}00054\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00055}00055\ \textcolor{stringliteral}{\ \ \ \ @return\ JSON\ con\ un\ valor\ aleatorio\ o\ un\ error\ 500\ simulado.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00056}00056\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00057}00057\ \ \ \ \ \textcolor{keywordflow}{if}\ random.random()\ <\ 0.25:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ REQUESTS.labels(request.method,\ \textcolor{stringliteral}{"{}/work"{}},\ \textcolor{stringliteral}{"{}500"{}}).inc()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ ERRORS.labels(\textcolor{stringliteral}{"{}/work"{}}).inc()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ logger.error(\textcolor{stringliteral}{"{}Error\ simulado\ al\ procesar\ /work"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00061}00061\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ jsonify(\{\textcolor{stringliteral}{"{}error"{}}:\ \textcolor{stringliteral}{"{}Error\ simulado"{}}\}),\ 500}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00062}00062\ \ \ \ \ REQUESTS.labels(request.method,\ \textcolor{stringliteral}{"{}/work"{}},\ \textcolor{stringliteral}{"{}200"{}}).inc()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00063}00063\ \ \ \ \ logger.info(\textcolor{stringliteral}{"{}Peticion\ /work\ procesada\ correctamente"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00064}00064\ \ \ \ \ \textcolor{keywordflow}{return}\ jsonify(\{\textcolor{stringliteral}{"{}ok"{}}:\ \textcolor{keyword}{True},\ \textcolor{stringliteral}{"{}valor"{}}:\ random.randint(1,\ 100)\})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00067}00067\ \textcolor{preprocessor}{@app.route("{}/metrics"{})}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00068}\mbox{\hyperlink{namespacemain_ae281ae65d0d66161e4234ce6c5e7df09}{00068}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacemain_ae281ae65d0d66161e4234ce6c5e7df09}{metrics}}():}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00069}00069\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Expone\ las\ métricas\ en\ formato\ Prometheus.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00070}00070\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00071}00071\ \textcolor{stringliteral}{\ \ \ \ @return\ Cuerpo\ de\ métricas\ y\ Content-\/Type\ de\ Prometheus.}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00072}00072\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00073}00073\ \ \ \ \ \textcolor{keywordflow}{return}\ generate\_latest(),\ 200,\ \{\textcolor{stringliteral}{"{}Content-\/Type"{}}:\ CONTENT\_TYPE\_LATEST\}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00074}00074\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00076}00076\ \textcolor{keywordflow}{if}\ \_\_name\_\_\ ==\ \textcolor{stringliteral}{"{}\_\_main\_\_"{}}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00077}\mbox{\hyperlink{namespacemain_a0cf58d9b4a444874a8cf80fdf162b0fb}{00077}}\ \ \ \ \ app.run(host=\textcolor{stringliteral}{"{}0.0.0.0"{}},\ port=5000)}
+
+\end{DoxyCode}
