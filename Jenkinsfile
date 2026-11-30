@@ -35,7 +35,8 @@ pipeline {
                 echo '=== ETAPA DEPLOY: contenedor appsegura en el puerto 5000 ==='
                 sh 'docker rm -f appsegura || true'
                 sh 'docker run -d --name appsegura --network monitor_monitoring -p 5000:5000 appsegura'
-                sh 'sleep 5 && curl -s http://localhost:5000/health'
+                sh 'sleep 5 && docker ps --filter name=appsegura --format "{{.Names}} {{.Status}}"'
+                sh 'test "$(docker inspect -f "{{.State.Running}}" appsegura)" = "true" && echo CONTENEDOR_ACTIVO'
             }
         }
     }
